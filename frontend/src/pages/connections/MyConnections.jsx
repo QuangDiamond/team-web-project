@@ -1,3 +1,5 @@
+// [Frontend · trang] Thỏa thuận và kết nối — URL /parent/contracts, /tutor/contracts (UC16 + đánh giá gia sư)
+// Gọi API qua services/agreementService.js; giao diện con ở components/connections/
 import { toast } from 'sonner';
 import { useState, useEffect } from 'react';
 import { Plus } from 'lucide-react';
@@ -22,10 +24,12 @@ const TABS = [
   { value: 'RATEABLE', label: 'Cần đánh giá' },
 ];
 
+// Thỏa thuận đã xác nhận mà phụ huynh chưa đánh giá thì được đánh giá gia sư
 const isRateable = (connection) => {
   return connection.canRate && !connection.hasRated;
 };
 
+// Lọc thỏa thuận theo tab đang chọn: Tất cả / Đã xác nhận / Đang chờ / Cần đánh giá
 const matchesTab = (connection, activeTab) => {
   if (activeTab === 'ALL') {
     return true;
@@ -36,6 +40,7 @@ const matchesTab = (connection, activeTab) => {
   return connection.status === activeTab;
 };
 
+// Tìm thỏa thuận theo tên gia sư, tên phụ huynh hoặc môn học (không phân biệt hoa thường)
 const matchesSearch = (connection, searchQuery) => {
   const query = searchQuery.trim().toLowerCase();
   if (!query) {
@@ -66,6 +71,7 @@ export default function MyConnections() {
     messagesBasePath = '/tutor/messages';
   }
 
+  // Tải danh sách thỏa thuận và các cuộc trò chuyện đang mở (để đề xuất thỏa thuận mới)
   const loadData = async () => {
     try {
       setLoading(true);
@@ -84,6 +90,7 @@ export default function MyConnections() {
     loadData();
   }, []);
 
+  // UC16 – Xác nhận / từ chối / hủy thỏa thuận, báo kết quả bằng toast rồi tải lại danh sách
   const handleConfirmAction = async (agreement, action) => {
     if (processingId) return;
     setProcessingId(agreement._id);
@@ -106,6 +113,7 @@ export default function MyConnections() {
     }
   };
 
+  // UC16 – Gửi đề xuất thỏa thuận từ hộp thoại; lỗi được ném lại để hộp thoại hiển thị
   const handleProposeSubmit = async (payload) => {
     const res = await proposeAgreement(payload);
     setProposeModalOpen(false);
@@ -113,6 +121,7 @@ export default function MyConnections() {
     await loadData();
   };
 
+  // Gửi đánh giá gia sư cho thỏa thuận đang chọn, xong thì đóng hộp thoại và tải lại
   const handleRatingSubmit = async (payload) => {
     if (!ratingModalTarget) return;
     try {

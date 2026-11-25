@@ -49,6 +49,11 @@ export const toInvitationDto = (invitation, request, tutor, conversationId = nul
   };
 };
 
+/**
+ * Lấy hồ sơ gia sư kèm họ tên theo danh sách id hồ sơ (gộp 2 truy vấn thay vì truy vấn từng gia sư)
+ * @param {Array<string|ObjectId>} tutorProfileIds - id trong TUTOR_PROFILES
+ * @returns {Promise<Map<string, { profile: Object, fullName: string|null }>>} map theo id hồ sơ
+ */
 const loadTutors = async (tutorProfileIds) => {
   const profiles = await TutorProfile.find({ _id: { $in: tutorProfileIds } }).lean();
   const users = await User.find({ _id: { $in: profiles.map((profile) => profile.user_id) } })
@@ -179,6 +184,11 @@ export const listMyInvitations = async (user, { status, page, limit }) => {
   return { items: items, pagination: buildPagination(page, limit, total) };
 };
 
+/**
+ * Thoát các ký tự đặc biệt của regex để từ khóa tìm kiếm được so khớp nguyên văn
+ * @param {string} text - từ khóa người dùng nhập
+ * @returns {string}
+ */
 const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /**
@@ -374,6 +384,7 @@ export const toReceivedInvitationDto = (invitation, request, conversationId) => 
 
 /**
  * Lời mời gia sư đã nhận (không gồm lời mời phụ huynh đã hủy), mới nhất trước
+ * Màn hình: Lời mời của gia sư (/tutor/invitations) khi mở trang — API GET /api/invitations/v1/received (UC15)
  * @param {Object} user - req.user { id, role }
  * @param {Object} query - { status?, page, limit }
  * @returns {Promise<{ items: Object[], pagination: Object }>}
@@ -416,6 +427,12 @@ export const listReceivedInvitations = async (user, { status, page, limit }) => 
   return { items: items, pagination: buildPagination(page, limit, total) };
 };
 
+/**
+ * Lấy lời mời gửi tới chính gia sư đang đăng nhập; lời mời của người khác hoặc đã bị hủy thì báo 404 (UC15 E1)
+ * @param {Object} user - req.user { id, role }
+ * @param {string} invitationId
+ * @returns {Promise<{ invitation: Object, profile: Object }>} lời mời (lean) và hồ sơ gia sư
+ */
 const getInvitationOfTutor = async (user, invitationId) => {
   const profile = await getTutorProfileOrThrow(user);
   if (!mongoose.isValidObjectId(invitationId)) {
@@ -435,6 +452,7 @@ const getInvitationOfTutor = async (user, invitationId) => {
 /**
  * Gia sư Accept lời mời đang chờ: lời mời → ACCEPTED và mở hội thoại 1-1 với phụ huynh. Request vẫn OPEN.
  * Credit của phụ huynh không hoàn lại.
+ * Màn hình: Lời mời của gia sư (/tutor/invitations), nút "Chấp nhận" — API PATCH /api/invitations/v1/:id/accept (UC15)
  * @param {Object} user - req.user { id, role }
  * @param {string} invitationId
  * @returns {Promise<Object>} lời mời sau khi Accept (kèm conversation_id)
@@ -499,6 +517,7 @@ export const acceptInvitation = async (user, invitationId) => {
 
 /**
  * Gia sư Decline lời mời đang chờ: lời mời → DECLINED. Credit của phụ huynh không hoàn lại
+ * Màn hình: Lời mời của gia sư (/tutor/invitations), nút "Từ chối" — API PATCH /api/invitations/v1/:id/decline (UC15 A1)
  * @param {Object} user - req.user { id, role }
  * @param {string} invitationId
  * @returns {Promise<Object>} lời mời sau khi Decline

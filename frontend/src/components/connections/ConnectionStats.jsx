@@ -1,5 +1,7 @@
+// [Frontend · component] Bốn ô thống kê đầu màn Thỏa thuận — /parent/contracts, /tutor/contracts
 import { CheckCircle2, Clock, Star, Users } from 'lucide-react';
 
+// Một ô thống kê: biểu tượng, con số và nhãn
 function StatItem({ Icon, tone, value, label }) {
   return (
     <div className="conn-kpi-card">

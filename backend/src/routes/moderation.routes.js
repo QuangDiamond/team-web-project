@@ -1,3 +1,5 @@
+// [Backend · route] Kiểm duyệt của Admin, gắn ở /api/moderation/v1 (UC38)
+// Do màn /admin/moderation và /admin/audit-logs gọi; chỉ ADMIN
 import { Router } from 'express';
 import { authentication, authorize } from '../common/middlewares/auth.middleware.js';
 import { validator } from '../common/validator/validator.js';

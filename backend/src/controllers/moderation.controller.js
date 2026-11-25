@@ -1,3 +1,4 @@
+// [Backend · controller] Nhận request /api/moderation/v1 của Admin, gọi moderation.service.js (UC38)
 import { asyncHandler } from '../common/utils/asyncHandler.js';
 import { responseCommon } from '../common/response.js';
 import * as moderationService from '../services/moderation.service.js';

@@ -1,3 +1,5 @@
+// [Backend · route] Báo cáo vi phạm, gắn ở /api/report/v1 (UC38)
+// Do nút "Báo cáo" (ReportContentButton) trên hồ sơ gia sư và chi tiết yêu cầu gọi
 import { Router } from 'express';
 import { authentication, authorize } from '../common/middlewares/auth.middleware.js';
 import { validator } from '../common/validator/validator.js';

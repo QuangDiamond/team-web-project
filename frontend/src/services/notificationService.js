@@ -1,7 +1,9 @@
+// [Frontend · service] Gọi API /api/notifications/v1 (UC33); dùng ở NotificationBell.jsx và hooks/useNotifications.js
 import api from './api.js';
 
 const BASE_URL = '/notifications/v1';
 
+// Lấy số thông báo chưa đọc để hiện trên chuông thông báo
 export const getUnreadCount = () => api.get(`${BASE_URL}/unread-count`);
 
 export const notificationService = {

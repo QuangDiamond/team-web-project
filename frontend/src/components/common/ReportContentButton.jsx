@@ -1,3 +1,5 @@
+// [Frontend · component] Nút "Báo cáo" + hộp thoại chọn lý do (UC38)
+// Gắn vào hồ sơ gia sư tab Bài đăng (/tutors/:id) và chi tiết yêu cầu của gia sư (/tutor/requests/:id)
 import { useState } from 'react';
 import { Flag } from 'lucide-react';
 import { createReport } from '../../services/reportService';
@@ -53,6 +55,7 @@ export default function ReportContentButton({ targetType, targetId, targetTitle,
 
   const targetLabel = TARGET_LABELS[targetType] || 'nội dung';
 
+  // Đóng hộp thoại báo cáo (không cho đóng khi đang gửi)
   const closeDialog = () => {
     if (submitting) {
       return;
@@ -61,6 +64,7 @@ export default function ReportContentButton({ targetType, targetId, targetTitle,
     setError('');
   };
 
+  // UC38 – Kiểm tra lý do rồi gửi báo cáo; đã báo cáo trước đó (409) thì chuyển nút sang trạng thái đã báo cáo
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (!selectedReason) {

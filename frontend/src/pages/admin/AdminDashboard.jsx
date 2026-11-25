@@ -1,3 +1,5 @@
+// [Frontend · trang] Thống kê hệ thống của Admin — URL /admin/dashboard (UC40)
+// Dữ liệu từ hook useAdminStats → services/statsService.js
 import { toast } from 'sonner';
 import { useState } from 'react';
 import { Download, LoaderCircle, RefreshCw } from 'lucide-react';
@@ -19,6 +21,7 @@ const PERIODS = [
   { value: '1y', label: '365 ngày gần nhất' },
 ];
 
+// UC40 – Trang Thống kê hệ thống: số liệu tích lũy, số liệu trong kỳ đã chọn và xuất báo cáo
 export default function AdminDashboard() {
   const [period, setPeriod] = useState('30d');
   const [report, setReport] = useState(null);
@@ -26,6 +29,7 @@ export default function AdminDashboard() {
   const stats = useAdminStats(period);
   const periodLabel = PERIODS.find((option) => option.value === period).label;
 
+  // Xuất báo cáo thống kê của kỳ đang chọn
   const exportReport = async () => {
     setExporting(true);
 

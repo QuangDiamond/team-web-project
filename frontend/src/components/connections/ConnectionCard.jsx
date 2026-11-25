@@ -1,3 +1,4 @@
+// [Frontend · component] Thẻ một thỏa thuận trên màn Thỏa thuận — /parent/contracts, /tutor/contracts (UC16)
 import { useNavigate } from 'react-router-dom';
 import {
   Ban,
@@ -20,6 +21,7 @@ const STATUS_DISPLAY = {
   REJECTED: { label: 'Từ chối', className: 'rejected', Icon: XCircle },
 };
 
+// Một dòng điều khoản của thỏa thuận (môn, lịch, học phí) kèm biểu tượng
 function TermRow({ Icon, label, children }) {
   return (
     <div className="conn-term-row">

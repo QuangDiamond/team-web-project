@@ -212,6 +212,11 @@ export const toReceivedApplicationDto = (application, tutor, conversationId) => 
   };
 };
 
+/**
+ * Kiểm tra id đơn ứng tuyển đúng định dạng ObjectId; sai định dạng thì báo 404 như không tìm thấy
+ * @param {string} applicationId
+ * @returns {void}
+ */
 const assertValidApplicationId = (applicationId) => {
   if (!mongoose.isValidObjectId(applicationId)) {
     throw new AppError('Application not found', 404);
@@ -241,6 +246,7 @@ const getApplicationOfParent = async (user, applicationId) => {
 
 /**
  * Các đơn ứng tuyển vào một request của phụ huynh (không gồm đơn đã rút), điểm cao nhất trước
+ * Màn hình: Chi tiết yêu cầu của phụ huynh (/parent/requests/:id), mục Đơn ứng tuyển — API GET /api/parent-requests/v1/:id/applications (UC13)
  * @param {Object} user - req.user { id, role }
  * @param {string} requestId
  * @param {Object} query - { page, limit }
@@ -290,6 +296,7 @@ export const listApplicationsForRequest = async (user, requestId, { page, limit 
 /**
  * Phụ huynh chọn Continue một đơn đang chờ: đơn → CONTINUED và mở hội thoại 1-1 với gia sư.
  * Request vẫn OPEN. Credit của gia sư không hoàn lại.
+ * Màn hình: Chi tiết yêu cầu của phụ huynh (/parent/requests/:id), nút "Tiếp tục" — API PATCH /api/applications/v1/:id/continue (UC13)
  * @param {Object} user - req.user { id, role }
  * @param {string} applicationId
  * @returns {Promise<Object>} đơn sau khi Continue (kèm conversation_id)
@@ -359,6 +366,7 @@ export const continueApplication = async (user, applicationId) => {
 
 /**
  * Phụ huynh chọn Skip một đơn đang chờ: đơn → SKIPPED. Credit của gia sư không hoàn lại
+ * Màn hình: Chi tiết yêu cầu của phụ huynh (/parent/requests/:id), nút "Bỏ qua" — API PATCH /api/applications/v1/:id/skip (UC13 A1)
  * @param {Object} user - req.user { id, role }
  * @param {string} applicationId
  * @returns {Promise<Object>} đơn sau khi Skip

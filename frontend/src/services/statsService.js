@@ -1,3 +1,4 @@
+// [Frontend · service] Gọi API /api/stats/v1 (UC40); dùng ở màn /admin/dashboard
 import api from './api.js';
 
 const BASE_URL = '/stats/v1';

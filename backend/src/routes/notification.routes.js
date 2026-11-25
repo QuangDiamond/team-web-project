@@ -1,3 +1,5 @@
+// [Backend · route] Thông báo, gắn ở /api/notifications/v1 (UC33)
+// Do chuông thông báo trên header và trang /<vai trò>/notifications gọi; mọi vai trò đã đăng nhập
 import { Router } from 'express';
 import { authentication } from '../common/middlewares/auth.middleware.js';
 import { validator } from '../common/validator/validator.js';

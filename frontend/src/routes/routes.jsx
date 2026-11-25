@@ -70,6 +70,9 @@ function WorkspaceRedirect() {
   const location = useLocation();
   const profileReturn = getPublicProfileReturn();
   if (location.pathname === '/dashboard' && profileReturn) return <Navigate to={profileReturn} replace />;
+  // UC01-A2: gia sư chưa hoàn thiện hồ sơ thì vào trang hồ sơ (UC05) thay vì dashboard
+  const isIncompleteTutor = user.role === 'TUTOR' && user.tutor_profile_complete === false;
+  if (location.pathname === '/dashboard' && isIncompleteTutor) return <Navigate to="/tutor/profile" replace />;
   const prefixes = { STUDENT: '/student', PARENT: '/parent', TUTOR: '/tutor', ADMIN: '/admin' };
   const prefix = prefixes[user.role];
   if (!prefix) return <Navigate to="/" replace />;
@@ -103,9 +106,9 @@ export const router = createBrowserRouter([
           { path: 'profile', element: <Profile /> },
           { path: 'join-class', element: <JoinClassPage /> },
           { path: 'join-class/:code', element: <JoinClassPage /> },
-          // Hồ sơ công khai (gia sư, phụ huynh) chỉ xem được khi đã đăng nhập
+          // Hồ sơ công khai (gia sư, phụ huynh) chỉ dành cho gia sư và phụ huynh đã đăng nhập; học sinh, admin không cần
           {
-            element: <PrivateRoute />,
+            element: <PrivateRoute roles={['TUTOR', 'PARENT']} />,
             children: [
               { path: 'tutors/:profileId', element: <PublicProfile role="TUTOR" /> },
               { path: 'parents/:userId', element: <PublicProfile role="PARENT" /> },

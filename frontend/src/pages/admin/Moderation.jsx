@@ -1,3 +1,5 @@
+// [Frontend · trang] Kiểm duyệt nội dung của Admin — URL /admin/moderation (UC38)
+// Dữ liệu từ hook useModeration → services/moderationService.js
 import { toast } from 'sonner';
 import { useState } from 'react';
 import { ShieldCheck } from 'lucide-react';
@@ -11,9 +13,11 @@ import { getModerationLabel } from '../../components/moderation/moderationLabels
 import { useModeration } from '../../hooks/useModeration';
 import '../../styles/Moderation.css';
 
+// UC38 – Trang Kiểm duyệt của Admin: hàng đợi báo cáo vi phạm và nhật ký quyết định xử lý
 export default function Moderation() {
   const data = useModeration();
   const [activeReport, setActiveReport] = useState(null);
+  // Xử lý báo cáo xong: báo thành công, đóng hộp thoại và tải lại hàng đợi
   const resolved = (text) => {
     toast.success(text);
     setActiveReport(null);

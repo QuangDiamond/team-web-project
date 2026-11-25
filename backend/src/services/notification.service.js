@@ -1,3 +1,5 @@
+// [Backend · service] Thông báo trong ứng dụng (UC33): đọc, đánh dấu đã đọc, xóa, cài đặt, tính link khi bấm
+// Gọi từ notification.controller.js; các service khác (chat, lớp học) dùng notifyNewDirectMessage, notifyParentsOfClassStudents
 import mongoose from 'mongoose';
 import { AppError } from '../common/utils/AppError.js';
 import { Notification } from '../models/Notification.js';
@@ -27,6 +29,12 @@ const isDirectMessageNotification = (notification) => {
   return notification.title.startsWith(DIRECT_MESSAGE_TITLE_PREFIX);
 };
 
+/**
+ * Tính đường dẫn mở ra khi người dùng bấm vào thông báo, theo loại thông báo và vai trò người nhận
+ * @param {Object} notification - bản ghi NOTIFICATIONS { category, title, target_type, target_id }
+ * @param {string} role - PARENT | TUTOR | STUDENT | ADMIN
+ * @returns {string} đường dẫn trên frontend, ví dụ '/parent/contracts'
+ */
 const buildDeepLink = (notification, role) => {
   const normalizedRole = (role || 'PARENT').toUpperCase();
   const base = `/${normalizedRole.toLowerCase()}`;
@@ -49,11 +57,18 @@ const buildDeepLink = (notification, role) => {
   if (notification.category === 'SYSTEM' && normalizedRole === 'ADMIN') {
     return '/admin/moderation';
   }
+  // Thông báo hệ thống không gắn nội dung cụ thể (vd: kết quả xử lý báo cáo, liên kết phụ huynh–con):
+  // Phụ huynh/Gia sư/Học sinh không có trang riêng cho loại này nên mở trang Thông báo để đọc đầy đủ.
+  const hasNoTarget = !notification.target_type;
+  if (notification.category === 'SYSTEM' && hasNoTarget) {
+    return `${base}/notifications`;
+  }
   return `${base}/dashboard`;
 };
 
 /**
  * Lấy danh sách thông báo của người dùng hiện tại theo bộ lọc (UC33/UC35)
+ * Màn hình: chuông thông báo trên header (mọi trang) và trang Thông báo (/<vai trò>/notifications) — API GET /api/notifications/v1 (UC33)
  * @param {Object} user - req.user { id, role }
  * @param {Object} filter - { category?, is_read? }
  * @returns {Promise<{ unreadCount: number, notifications: Object[] }>}
@@ -92,6 +107,7 @@ export const getNotifications = async (user, filter = {}) => {
 
 /**
  * Đếm số lượng thông báo chưa đọc của người dùng hiện tại
+ * Màn hình: số đỏ trên chuông thông báo, gọi lại khi đổi trang — API GET /api/notifications/v1/unread-count (UC33)
  * @param {Object} user - req.user { id, role }
  * @returns {Promise<{ unreadCount: number }>}
  */
@@ -105,6 +121,7 @@ export const getUnreadCount = async (user) => {
 
 /**
  * Đánh dấu một thông báo là đã đọc
+ * Màn hình: trang Thông báo, nút "Đánh dấu đã đọc" hoặc "Xem chi tiết" — API PATCH /api/notifications/v1/:id/read (UC33)
  * @param {Object} user - req.user { id, role }
  * @param {string} notificationId
  * @returns {Promise<Object>}
@@ -127,6 +144,7 @@ export const markAsRead = async (user, notificationId) => {
 
 /**
  * Đánh dấu tất cả thông báo của người dùng là đã đọc
+ * Màn hình: mở chuông thông báo, hoặc nút "Đọc tất cả" trên trang Thông báo — API POST /api/notifications/v1/mark-all-read (UC33)
  * @param {Object} user - req.user { id, role }
  * @returns {Promise<Object>}
  */
@@ -144,6 +162,7 @@ export const markAllAsRead = async (user) => {
 
 /**
  * Xóa một thông báo của người dùng
+ * Màn hình: trang Thông báo, nút thùng rác — API DELETE /api/notifications/v1/:id (UC33)
  * @param {Object} user - req.user { id, role }
  * @param {string} notificationId
  * @returns {Promise<Object>}
@@ -167,6 +186,7 @@ export const deleteNotification = async (user, notificationId) => {
 
 /**
  * Lấy cấu hình nhận thông báo (UC33 Alternative Flow A1)
+ * Màn hình: trang Thông báo, nút "Cài đặt" mở hộp thoại kênh nhận — API GET /api/notifications/v1/preferences (UC33 A1)
  * @param {Object} user - req.user { id, role }
  * @returns {Promise<Object>}
  */
@@ -188,6 +208,7 @@ export const getPreferences = async (user) => {
 
 /**
  * Cập nhật cấu hình nhận thông báo (UC33 Alternative Flow A1 / SDS 7.3)
+ * Màn hình: hộp thoại Cài đặt thông báo, nút "Lưu cài đặt" — API PUT /api/notifications/v1/preferences (UC33 A1)
  * @param {Object} user - req.user { id, role }
  * @param {Object} payload - { enable_in_app?, enable_email?, enable_sms?, notify_on_sessions?, notify_on_assignments?, notify_on_messages? }
  * @returns {Promise<Object>}

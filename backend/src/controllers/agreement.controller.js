@@ -1,3 +1,5 @@
+// [Backend · controller] Nhận request /api/agreements/v1, lấy tham số, gọi agreement.service.js, trả responseCommon
+// Không chứa luật nghiệp vụ; lỗi do asyncHandler chuyển cho error.middleware
 import { asyncHandler } from '../common/utils/asyncHandler.js';
 import { responseCommon } from '../common/response.js';
 import * as agreementService from '../services/agreement.service.js';

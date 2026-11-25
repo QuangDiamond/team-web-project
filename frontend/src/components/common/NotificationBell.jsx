@@ -1,3 +1,4 @@
+// [Frontend · component] Chuông thông báo trên header, có ở mọi trang sau khi đăng nhập (UC33)
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Bell, Inbox, LoaderCircle } from 'lucide-react';
@@ -11,6 +12,7 @@ const POLL_INTERVAL_MS = 5000;
 const MAX_VISIBLE_ITEMS = 6;
 const MAX_BADGE_NUMBER = 99;
 
+// Lấy số chưa đọc từ response API (có hoặc không có lớp data); không đọc được thì trả null
 const readUnreadCount = (response) => {
   if (response && response.data && typeof response.data.unreadCount === 'number') {
     return response.data.unreadCount;
@@ -21,6 +23,7 @@ const readUnreadCount = (response) => {
   return null;
 };
 
+// Số hiện trên chuông, quá 99 thì ghi 99+
 const formatBadge = (count) => {
   if (count > MAX_BADGE_NUMBER) {
     return `${MAX_BADGE_NUMBER}+`;
@@ -91,6 +94,7 @@ export default function NotificationBell({ notificationsPath, buttonClassName, o
     };
   }, [isOpen]);
 
+  // Mở danh sách thông báo mới nhất và đánh dấu tất cả đã đọc
   const openAndMarkAllRead = async () => {
     setIsOpen(true);
     setLoading(true);
@@ -112,6 +116,7 @@ export default function NotificationBell({ notificationsPath, buttonClassName, o
     }
   };
 
+  // Bấm chuông: đang mở thì đóng, đang đóng thì mở và tải thông báo
   const handleToggle = () => {
     if (isOpen) {
       setIsOpen(false);
@@ -120,6 +125,7 @@ export default function NotificationBell({ notificationsPath, buttonClassName, o
     openAndMarkAllRead();
   };
 
+  // Bấm một thông báo: đóng danh sách và chuyển tới trang liên quan, không có thì mở trang Thông báo
   const handleItemClick = (item) => {
     setIsOpen(false);
     if (item.deepLink) {

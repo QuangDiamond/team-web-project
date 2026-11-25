@@ -1,3 +1,5 @@
+// [Frontend · trang] Tin nhắn 1-1 — URL /parent/messages/:conversationId, /tutor/messages/:conversationId
+// Phần của Chiến: nút "Đề xuất thỏa thuận" (ChatAgreementButton) trong khung chat (UC16)
 import { useParams } from 'react-router-dom';
 import { LoaderCircle, MessageSquare } from 'lucide-react';
 import { useChatThread } from '../../hooks/useChatThread';

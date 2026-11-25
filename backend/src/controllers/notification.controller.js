@@ -1,3 +1,4 @@
+// [Backend · controller] Nhận request /api/notifications/v1, gọi notification.service.js (UC33)
 import { asyncHandler } from '../common/utils/asyncHandler.js';
 import { responseCommon } from '../common/response.js';
 import * as notificationService from '../services/notification.service.js';

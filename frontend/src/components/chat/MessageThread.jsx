@@ -1,3 +1,4 @@
+// [Frontend · component] Khung hội thoại 1-1: danh sách tin, ô nhập, nút Đề xuất thỏa thuận — /…/messages/:conversationId
 import { toast } from 'sonner';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -22,6 +23,7 @@ const ROLE_DISPLAY = {
 
 const AVATAR_COLORS = ['#0284C7', '#6366F1', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899', '#0D9488'];
 
+// Chọn màu nền avatar cố định theo tên (cùng tên luôn ra cùng màu)
 const getAvatarBg = (name) => {
   if (!name) return AVATAR_COLORS[0];
   let hash = 0;
@@ -32,6 +34,7 @@ const getAvatarBg = (name) => {
   return AVATAR_COLORS[idx];
 };
 
+// Một bong bóng tin nhắn: tin của mình bên phải, tin của người kia bên trái kèm avatar
 function Bubble({ message, otherName }) {
   const isMine = Boolean(message.sender_is_me);
 
@@ -75,6 +78,7 @@ export default function MessageThread({ thread, basePath }) {
     }
   }, [messages]);
 
+  // Ghi nhớ người dùng có đang ở gần cuối khung chat không, để chỉ tự cuộn khi có tin mới lúc đang ở cuối
   const handleScroll = () => {
     const container = scrollRef.current;
     if (!container) return;
@@ -82,6 +86,7 @@ export default function MessageThread({ thread, basePath }) {
     stickToBottom.current = distanceFromBottom < NEAR_BOTTOM_PX;
   };
 
+  // Gửi nội dung đang soạn (bỏ qua nếu trống hoặc đang gửi), gửi xong thì xóa ô nhập và cuộn xuống cuối
   const submitDraft = async () => {
     const content = draft.trim();
     if (!content || thread.sending) {
@@ -96,11 +101,13 @@ export default function MessageThread({ thread, basePath }) {
     }
   };
 
+  // Gửi tin khi bấm nút Gửi
   const handleSubmit = (event) => {
     event.preventDefault();
     submitDraft();
   };
 
+  // Enter để gửi, Shift + Enter để xuống dòng
   const handleKeyDown = (event) => {
     if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault();
