@@ -1,3 +1,4 @@
+// [Backend · controller] Nhận request POST /api/report/v1, gọi report.service.js createReport (UC38)
 import { asyncHandler } from '../common/utils/asyncHandler.js';
 import { responseCommon } from '../common/response.js';
 import * as reportService from '../services/report.service.js';

@@ -1,3 +1,5 @@
+// [Frontend · component] Thẻ một đơn ứng tuyển, nằm trong màn Chi tiết yêu cầu của phụ huynh — /parent/requests/:id (UC13)
+// Nút Tiếp tục / Bỏ qua do ApplicationsSection.jsx truyền vào
 import { useState } from 'react';
 import OpenChatLink from '../common/OpenChatLink';
 import PriorityBadge from '../common/PriorityBadge';
@@ -5,6 +7,7 @@ import { APPLICATION_STATUS, getStatusBadge } from '../../constants/requestLabel
 import { formatDate } from '../../utils/dateFormat';
 import { getInitials } from '../../utils/getInitials';
 
+// Hiện điểm đánh giá trung bình của gia sư, chưa có đánh giá thì ghi rõ
 function RatingText({ rating }) {
   if (rating === null || rating === undefined) {
     return <span>Chưa có đánh giá</span>;
@@ -31,6 +34,7 @@ export default function ReceivedApplicationCard({ application, onContinue, onSki
     avatarText = getInitials(tutor.full_name);
   }
 
+  // Chạy thao tác Tiếp tục / Bỏ qua, khóa nút trong lúc chờ để tránh bấm hai lần
   const runAction = async (actionName, action) => {
     setBusyAction(actionName);
     await action(application);

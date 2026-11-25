@@ -1,3 +1,4 @@
+// [Frontend · component] Nút "Đề xuất thỏa thuận" trong khung chat — /…/messages/:conversationId (UC16)
 import { useState } from 'react';
 import { FileSignature, LoaderCircle } from 'lucide-react';
 import AgreementProposalModal from '../connections/AgreementProposalModal';
@@ -14,6 +15,7 @@ export default function ChatAgreementButton({ conversationId, onProposed, onErro
   const [loading, setLoading] = useState(false);
   const [conversations, setConversations] = useState(null);
 
+  // Mở hộp thoại đề xuất: tải thông tin cuộc trò chuyện hiện tại để điền sẵn môn, lịch, học phí từ yêu cầu
   const openModal = async () => {
     if (loading) {
       return;
@@ -34,10 +36,12 @@ export default function ChatAgreementButton({ conversationId, onProposed, onErro
     }
   };
 
+  // Đóng hộp thoại đề xuất
   const closeModal = () => {
     setConversations(null);
   };
 
+  // UC16 – Gửi đề xuất thỏa thuận, đóng hộp thoại và báo kết quả cho khung chat
   const submitProposal = async (payload) => {
     const result = await proposeAgreement(payload);
     setConversations(null);

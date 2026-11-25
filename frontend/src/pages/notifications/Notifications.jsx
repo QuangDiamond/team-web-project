@@ -1,3 +1,5 @@
+// [Frontend · trang] Thông báo — URL /parent|tutor|student|admin/notifications (UC33)
+// Dữ liệu từ hooks/useNotifications.js → services/notificationService.js
 import { toast } from 'sonner';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -11,6 +13,7 @@ import { NOTIFICATION_CATEGORIES } from '../../components/notifications/notifica
 import useNotifications from '../../hooks/useNotifications';
 import '../../styles/Notifications.css';
 
+// UC33 – Trang Thông báo: lọc theo loại, đánh dấu đã đọc, xóa, cài đặt kênh nhận thông báo
 export default function Notifications() {
   const navigate = useNavigate();
   const data = useNotifications();
@@ -30,16 +33,19 @@ export default function Notifications() {
     }
   }, [actionFailed, data.error]);
 
+  // Chạy một thao tác (đánh dấu đọc, xóa…) và ghi nhận nếu thất bại để hiện thông báo lỗi
   const handleAction = async (action) => {
     setActionFailed(false);
     const succeeded = await action();
     setActionFailed(!succeeded);
   };
 
+  // Mở thông báo: đánh dấu đã đọc rồi chuyển tới trang liên quan (nếu có)
   const open = async (item) => {
     if (!item.is_read) await handleAction(() => data.markRead(item._id));
     if (item.deepLink) navigate(item.deepLink);
   };
+  // Lưu cài đặt thông báo xong: báo thành công và đóng hộp thoại
   const saved = (message) => {
     toast.success(message);
     setShowPreferences(false);

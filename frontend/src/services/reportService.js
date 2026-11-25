@@ -1,3 +1,4 @@
+// [Frontend · service] Gọi API POST /api/report/v1 (UC38); dùng ở ReportContentButton.jsx
 import api from './api.js';
 
 const BASE_URL = '/report/v1';

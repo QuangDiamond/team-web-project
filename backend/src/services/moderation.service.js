@@ -1,3 +1,5 @@
+// [Backend · service] Admin xử lý báo cáo vi phạm (UC38): đổi trạng thái nội dung, ghi ADMIN_AUDIT_LOGS, báo người báo cáo và tác giả
+// Gọi từ moderation.controller.js
 import mongoose from 'mongoose';
 import { AppError } from '../common/utils/AppError.js';
 import { assertRole } from '../common/utils/assertRole.js';
@@ -34,6 +36,12 @@ const REPORT_STATUS_LABELS = {
   DISMISSED: 'đã bỏ qua',
 };
 
+/**
+ * Đổi mã (hành động, loại nội dung, trạng thái báo cáo) sang chữ tiếng Việt cho câu thông báo
+ * @param {Object<string, string>} labels - bảng nhãn, ví dụ ACTION_LABELS
+ * @param {string} value - mã cần đổi
+ * @returns {string} nhãn tiếng Việt, không có nhãn thì trả lại mã gốc
+ */
 const getLabel = (labels, value) => {
   if (labels[value]) {
     return labels[value];
@@ -41,6 +49,11 @@ const getLabel = (labels, value) => {
   return value;
 };
 
+/**
+ * Lấy bản xem trước nội dung bị báo cáo (bài đăng gia sư hoặc yêu cầu tìm gia sư) để Admin xem và để biết tác giả cần báo
+ * @param {Object} report - bản ghi CONTENT_REPORTS { target_type, target_id }
+ * @returns {Promise<Object|null>} { title, content, author_id, ... }; nội dung không còn hoặc id sai thì null
+ */
 const loadTargetPreview = async (report) => {
   if (!report.target_id || !mongoose.isValidObjectId(report.target_id)) {
     return null;
@@ -128,6 +141,7 @@ const loadTargetPreview = async (report) => {
 
 /**
  * Lấy danh sách báo cáo vi phạm cho Admin (UC38/UC40)
+ * Màn hình: Kiểm duyệt của Admin (/admin/moderation) khi mở trang và khi lọc trạng thái — API GET /api/moderation/v1 (UC38)
  * @param {Object} adminUser - req.user { id, role }
  * @param {Object} filter - { status?, severity?, target_type? }
  * @returns {Promise<{ summary: Object, reports: Object[] }>}
@@ -185,6 +199,7 @@ export const getReports = async (adminUser, filter = {}) => {
 
 /**
  * Lấy chi tiết một báo cáo vi phạm
+ * API GET /api/moderation/v1/:reportId (UC38). Hiện chưa màn hình nào gọi: màn /admin/moderation lấy đủ thông tin từ danh sách
  * @param {Object} adminUser - req.user { id, role }
  * @param {string} reportId
  * @returns {Promise<Object>}
@@ -214,6 +229,7 @@ export const getReportDetails = async (adminUser, reportId) => {
 
 /**
  * Xử lý báo cáo vi phạm kèm ghi chú kiểm duyệt theo quy tắc BR-20 (UC38/UC40)
+ * Màn hình: Kiểm duyệt của Admin (/admin/moderation), nút "Xử lý báo cáo" → "Xác nhận xử lý" — API POST /api/moderation/v1/:reportId/resolve (UC38)
  * @param {Object} adminUser - req.user { id, role }
  * @param {string} reportId
  * @param {Object} payload - { action, admin_note, ban_user_id? }
@@ -410,6 +426,7 @@ export const resolveReport = async (adminUser, reportId, payload) => {
 
 /**
  * Lấy danh sách nhật ký kiểm duyệt của Admin (BR-20)
+ * Màn hình: Nhật ký kiểm duyệt (/admin/audit-logs) — API GET /api/moderation/v1/audit-logs (UC38, BR-20)
  * @param {Object} adminUser - req.user { id, role }
  * @returns {Promise<Object[]>}
  */

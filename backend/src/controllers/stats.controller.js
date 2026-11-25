@@ -1,3 +1,4 @@
+// [Backend · controller] Nhận request /api/stats/v1 của Admin, gọi stats.service.js (UC40)
 import { parseQuery } from '../common/utils/pagination.js';
 import { statsQuerySchema } from '../common/validator/statsSchema.js';
 import { asyncHandler } from '../common/utils/asyncHandler.js';

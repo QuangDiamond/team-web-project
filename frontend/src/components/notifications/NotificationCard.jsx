@@ -1,3 +1,4 @@
+// [Frontend · component] Một thông báo trên trang Thông báo — /<vai trò>/notifications (UC33)
 import { ArrowRight, Check, CheckCheck, Clock3, Mail, Smartphone, Trash2 } from 'lucide-react';
 import { getNotificationCategory, getRelativeTime } from './notificationDisplay';
 
@@ -9,6 +10,7 @@ const hasDetailPage = (deepLink) => {
   return !deepLink.endsWith('/notifications');
 };
 
+// Một thông báo trên trang Thông báo: loại, thời gian, nội dung, kênh đã gửi và các nút thao tác
 export default function NotificationCard({
   item,
   busy,

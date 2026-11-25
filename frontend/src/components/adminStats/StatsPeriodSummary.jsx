@@ -1,6 +1,8 @@
+// [Frontend · component] Mục "Phát sinh trong kỳ" trên màn Thống kê — /admin/dashboard (UC40)
 import SectionCard from '../common/SectionCard';
 import { formatVnd } from '../../utils/formatCurrency';
 
+// Một chỉ số trong kỳ: nhãn và giá trị
 function PeriodMetric({ label, value }) {
   return (
     <div className="admin-stats-metric">

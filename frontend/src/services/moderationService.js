@@ -1,3 +1,4 @@
+// [Frontend · service] Gọi API /api/moderation/v1 (UC38); dùng ở màn /admin/moderation và /admin/audit-logs
 import api from './api.js';
 
 const BASE_URL = '/moderation/v1';

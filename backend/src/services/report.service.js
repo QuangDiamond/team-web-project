@@ -1,3 +1,5 @@
+// [Backend · service] Người dùng gửi báo cáo vi phạm (UC38): lưu CONTENT_REPORTS, tạm ẩn nội dung, báo tác giả và Admin
+// Gọi từ report.controller.js
 import { AppError } from '../common/utils/AppError.js';
 import { ContentReport } from '../models/ContentReport.js';
 import { Notification } from '../models/Notification.js';
@@ -117,6 +119,7 @@ const notifyAboutNewReport = async ({ reason, targetType, authorUserId, title })
 
 /**
  * Người dùng báo cáo bài đăng gia sư / yêu cầu tìm gia sư (UC38, SDS 9.2 ReportService.createReport)
+ * Màn hình: hồ sơ gia sư tab Bài đăng (/tutors/:id) hoặc chi tiết yêu cầu của gia sư (/tutor/requests/:id), nút "Báo cáo" → "Gửi báo cáo" — API POST /api/report/v1 (UC38)
  * @param {Object} user - req.user { id, role }
  * @param {Object} data - { target_type: 'POST'|'REQUEST', target_id, reason }
  * @returns {Promise<Object>} báo cáo vừa tạo

@@ -1,3 +1,5 @@
+// [Backend · route] Lời mời gia sư, gắn ở /api/invitations/v1
+// Phần của Chiến: /received, /:id/accept, /:id/decline (UC15), do màn /tutor/invitations gọi
 import { Router } from 'express';
 import { authentication, authorize } from '../common/middlewares/auth.middleware.js';
 import { validator } from '../common/validator/validator.js';

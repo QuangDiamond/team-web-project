@@ -1,3 +1,5 @@
+// [Backend · route] Thỏa thuận dạy học, gắn ở /api/agreements/v1 (UC16 + đánh giá gia sư)
+// Do màn Tin nhắn (/…/messages) và Thỏa thuận (/…/contracts) gọi; controller: agreement.controller.js
 import { Router } from 'express';
 import { authentication, authorize } from '../common/middlewares/auth.middleware.js';
 import { validator } from '../common/validator/validator.js';

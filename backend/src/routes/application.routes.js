@@ -1,3 +1,5 @@
+// [Backend · route] Đơn ứng tuyển, gắn ở /api/applications/v1
+// Phần của Chiến: /:id/continue và /:id/skip (UC13), do màn Chi tiết yêu cầu của phụ huynh gọi
 import { Router } from 'express';
 import { authentication, authorize } from '../common/middlewares/auth.middleware.js';
 import { validator } from '../common/validator/validator.js';

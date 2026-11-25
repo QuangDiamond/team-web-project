@@ -1,3 +1,5 @@
+// [Backend · service] Tính số liệu cho Thống kê hệ thống (UC40) và số liệu công khai ở trang chủ
+// Gọi từ stats.controller.js; chỉ đọc dữ liệu, không ghi
 import { assertRole } from '../common/utils/assertRole.js';
 import { ENUMS } from '../models/enums.js';
 import { User } from '../models/User.js';
@@ -13,6 +15,11 @@ import { Review } from '../models/Review.js';
 import { ContentReport } from '../models/ContentReport.js';
 import { AdminAuditLog } from '../models/AdminAuditLog.js';
 
+/**
+ * Lấy chữ viết tắt từ họ tên để làm avatar chữ (lấy 2 chữ cái đầu của 2 từ cuối, ví dụ "Phạm Thu Hà" → "TH")
+ * @param {string} name - họ tên
+ * @returns {string} 2 chữ cái in hoa, không có tên thì 'TC'
+ */
 const getInitials = (name) => {
   if (!name) return 'TC';
   const parts = name.trim().split(/\s+/);
@@ -74,6 +81,13 @@ export const getPublicHomeStats = async () => {
   };
 };
 
+/**
+ * Kiểm tra một mốc thời gian có nằm trong kỳ thống kê [periodStart, periodEnd] không (UC40)
+ * @param {Date|string|null} value - mốc thời gian cần kiểm tra
+ * @param {Date} periodStart - đầu kỳ
+ * @param {Date} periodEnd - cuối kỳ
+ * @returns {boolean} không có mốc thời gian thì false
+ */
 const isWithinPeriod = (value, periodStart, periodEnd) => {
   if (!value) {
     return false;
@@ -86,6 +100,7 @@ const isWithinPeriod = (value, periodStart, periodEnd) => {
  * Tính các KPI phát sinh trong kỳ đã chọn (UC40 Normal Flow bước 2-3, SDS 9.4 StatsRepository).
  * Khác với `kpis` (số tích lũy), các số ở đây chỉ đếm dữ liệu tạo ra trong khoảng [periodStart, periodEnd].
  * Kỳ không có dữ liệu thì trả về 0 (E1).
+ * Không gọi trực tiếp từ màn hình: getDashboardStats gọi hàm này để tính mục "Phát sinh trong kỳ" (exportStatsReport dùng lại getDashboardStats) (UC40)
  * @param {Date} periodStart - đầu kỳ
  * @param {Date} periodEnd - cuối kỳ (thời điểm gọi API)
  * @param {Object[]} usersList - User (lean) gồm created_at, role
@@ -161,6 +176,7 @@ export const getPeriodKpis = async (periodStart, periodEnd, usersList, paymentOr
 
 /**
  * Lấy số liệu thống kê toàn hệ thống cho Admin Dashboard (UC40/UC42)
+ * Màn hình: Thống kê hệ thống (/admin/dashboard) khi mở trang và khi đổi kỳ — API GET /api/stats/v1?period=7d|30d|90d|1y (UC40)
  * @param {Object} adminUser - req.user { id, role }
  * @param {string} period - '7d' | '30d' | '90d' | '1y'
  * @returns {Promise<Object>}
@@ -320,6 +336,7 @@ export const getDashboardStats = async (adminUser, period = '30d') => {
 
 /**
  * Xuất báo cáo số liệu thống kê hệ thống (UC40/UC42 Alternative Flow A1)
+ * Màn hình: Thống kê hệ thống (/admin/dashboard), nút "Xuất báo cáo" — API GET /api/stats/v1/export?period=... (UC40 A1)
  * @param {Object} adminUser - req.user { id, role }
  * @param {string} period
  * @returns {Promise<Object>}

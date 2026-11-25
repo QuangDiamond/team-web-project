@@ -1,0 +1,64 @@
+<mxfile host="Electron">
+  <diagram id="ucAdmin" name="UC Admin">
+    <mxGraphModel dx="1241" dy="754" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1080" pageHeight="680" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sys" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=17;fillColor=none;" value="TuConnector" vertex="1">
+          <mxGeometry height="640" width="520" x="260" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="admin" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;" value="Admin" vertex="1">
+          <mxGeometry height="92" width="50" x="85" y="288" as="geometry" />
+        </mxCell>
+        <mxCell id="email" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=15;" value="«system»&lt;br&gt;Email Service" vertex="1">
+          <mxGeometry height="92" width="50" x="905" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="uc37" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=15;" value="UC37&lt;br&gt;Manage User Accounts" vertex="1">
+          <mxGeometry height="64" width="284" x="378" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="uc38" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=15;" value="UC38&lt;br&gt;Moderate Content &amp;amp; Reports" vertex="1">
+          <mxGeometry height="64" width="284" x="378" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="uc39" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=15;" value="UC39&lt;br&gt;Manage Plans &amp;amp; Pricing" vertex="1">
+          <mxGeometry height="64" width="284" x="378" y="293" as="geometry" />
+        </mxCell>
+        <mxCell id="uc40" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=15;" value="UC40&lt;br&gt;View System Statistics" vertex="1">
+          <mxGeometry height="64" width="284" x="378" y="383" as="geometry" />
+        </mxCell>
+        <mxCell id="uc41" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=15;" value="UC41&lt;br&gt;Manage Subjects &amp;amp; Grade Levels" vertex="1">
+          <mxGeometry height="64" width="284" x="378" y="473" as="geometry" />
+        </mxCell>
+        <mxCell id="uc42" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontSize=15;" value="UC42&lt;br&gt;View Audit Logs" vertex="1">
+          <mxGeometry height="64" width="284" x="378" y="563" as="geometry" />
+        </mxCell>
+        <mxCell id="a37" edge="1" parent="1" source="admin" style="endArrow=none;html=1;" target="uc37">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a38" edge="1" parent="1" source="admin" style="endArrow=none;html=1;" target="uc38">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a39" edge="1" parent="1" source="admin" style="endArrow=none;html=1;" target="uc39">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a40" edge="1" parent="1" source="admin" style="endArrow=none;html=1;" target="uc40">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a41" edge="1" parent="1" source="admin" style="endArrow=none;html=1;" target="uc41">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a42" edge="1" parent="1" source="admin" style="endArrow=none;html=1;" target="uc42">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e37" edge="1" parent="1" source="uc37" style="endArrow=none;html=1;" target="email">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cs0V9mexJ0EFOfdq_0N9-2" edge="1" parent="1" source="uc37" style="html=1;verticalAlign=bottom;labelBackgroundColor=none;endArrow=open;endFill=0;dashed=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="uc38" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="460" y="340" as="sourcePoint" />
+            <mxPoint x="620" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

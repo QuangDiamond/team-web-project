@@ -1,3 +1,5 @@
+// [Backend · service] Luật nghiệp vụ của thỏa thuận dạy học (UC16) và đánh giá gia sư (SC24)
+// Gọi từ agreement.controller.js; đọc/ghi TUTORING_AGREEMENTS, CONVERSATIONS, PARENT_REQUESTS, REVIEWS, NOTIFICATIONS
 import mongoose from 'mongoose';
 import { AppError } from '../common/utils/AppError.js';
 import { assertRole } from '../common/utils/assertRole.js';
@@ -18,6 +20,11 @@ const AGREEMENT_STATUS_LABELS = {
   CANCELLED: 'Đã hủy',
 };
 
+/**
+ * Đổi mã trạng thái thỏa thuận sang chữ tiếng Việt để hiện trong câu thông báo
+ * @param {string} status - DRAFT | PENDING | CONFIRMED | REJECTED | CANCELLED
+ * @returns {string} nhãn tiếng Việt, không có nhãn thì trả lại mã gốc
+ */
 const getAgreementStatusLabel = (status) => {
   if (AGREEMENT_STATUS_LABELS[status]) {
     return AGREEMENT_STATUS_LABELS[status];
@@ -25,12 +32,24 @@ const getAgreementStatusLabel = (status) => {
   return status;
 };
 
+/**
+ * Chỉ cho Phụ huynh hoặc Gia sư thao tác với thỏa thuận; vai trò khác báo 403
+ * @param {Object} user - req.user { id, role }
+ * @returns {void}
+ */
 const assertParentOrTutor = (user) => {
   if (!user || (user.role !== ENUMS.UserRole.PARENT && user.role !== ENUMS.UserRole.TUTOR)) {
     throw new AppError('Chỉ tài khoản Phụ huynh hoặc Gia sư mới có quyền truy cập thỏa thuận kết nối.', 403);
   }
 };
 
+/**
+ * Kiểm tra người dùng là một trong hai bên của cuộc hội thoại (phụ huynh hoặc gia sư); không phải thì báo 403
+ * @param {Object} user - req.user { id, role }
+ * @param {string|ObjectId} parentUserId - user_id của phụ huynh trong hội thoại
+ * @param {string|ObjectId} tutorUserId - user_id của gia sư trong hội thoại
+ * @returns {void}
+ */
 const assertParticipant = (user, parentUserId, tutorUserId) => {
   const currentId = String(user?.id || '');
   const isParent = parentUserId && String(parentUserId) === currentId;
@@ -62,6 +81,7 @@ const changeAgreementStatus = async (agreementId, fromStatuses, changes) => {
 
 /**
  * Lấy danh sách kết nối & thỏa thuận dạy học của người dùng hiện tại (UC16/UC18)
+ * Màn hình: Thỏa thuận (/parent/contracts, /tutor/contracts) khi mở trang; nút "Đề xuất thỏa thuận" trong chat cũng gọi để điền sẵn — API GET /api/agreements/v1 (UC16)
  * @param {Object} user - req.user { id, role }
  * @returns {Promise<{ connections: Object[], activeConversations: Object[] }>}
  */
@@ -222,6 +242,7 @@ export const getConnections = async (user) => {
 
 /**
  * Đề xuất thỏa thuận dạy học mới trên một phòng hội thoại đang mở (UC16/UC18)
+ * Màn hình: Tin nhắn (/parent/messages/:id, /tutor/messages/:id) hoặc trang Thỏa thuận, nút "Gửi đề xuất thỏa thuận" — API POST /api/agreements/v1/propose (UC16)
  * @param {Object} user - req.user { id, role }
  * @param {Object} payload
  * @returns {Promise<Object>}
@@ -305,6 +326,7 @@ export const proposeAgreement = async (user, payload) => {
 
 /**
  * Xác nhận (CONFIRM) hoặc Từ chối (REJECT) thỏa thuận kết nối dạy học (UC16/UC18)
+ * Màn hình: Thỏa thuận (/parent/contracts, /tutor/contracts), nút "Xác nhận đồng ý" / "Từ chối" / "Hủy đề xuất" — API POST /api/agreements/v1/:id/confirm (UC16)
  * @param {Object} user - req.user { id, role }
  * @param {string} agreementId
  * @param {Object} payload - { action }
@@ -529,6 +551,7 @@ export const confirmAgreement = async (user, agreementId, { action }) => {
 
 /**
  * Phụ huynh gửi đánh giá gia sư sau khi thỏa thuận đã CONFIRMED
+ * Màn hình: Thỏa thuận của phụ huynh (/parent/contracts), tab "Cần đánh giá", nút "Gửi đánh giá" — API POST /api/agreements/v1/:id/rate (SC24)
  * @param {Object} user - req.user { id, role }
  * @param {string} agreementId
  * @param {Object} payload - { rating, knowledge_rating, punctuality_rating, communication_rating, comment }

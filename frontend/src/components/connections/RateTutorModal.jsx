@@ -1,3 +1,4 @@
+// [Frontend · component] Hộp thoại đánh giá gia sư, mở từ màn Thỏa thuận của phụ huynh — /parent/contracts (SC24)
 import { useState } from 'react';
 import { Star, X } from 'lucide-react';
 import { getInitials } from '../../utils/getInitials';
@@ -18,6 +19,7 @@ export default function RateTutorModal({ connection, onSubmit, onClose }) {
     tutor = connection.tutor;
   }
 
+  // Gửi số sao và nhận xét; chặn gửi lại khi đang chờ phản hồi
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (submitting) {
